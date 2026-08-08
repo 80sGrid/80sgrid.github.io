@@ -6,6 +6,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>She Buys Travel · Sole Sponsor Takeover</title>
+
+<!-- Social share (Open Graph / Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shebuystakeover.com/">
+<meta property="og:title" content="She Buys Travel · Sole Sponsor Takeover">
+<meta property="og:description" content="Once a month, one brand owns She Buys Travel entirely — every banner, every email, every impression. A word from publisher Kim on how the takeover works.">
+<meta property="og:image" content="https://shebuystakeover.com/share-image.jpg">
+<meta property="og:image:secure_url" content="https://shebuystakeover.com/share-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kim, Publisher of She Buys Travel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="She Buys Travel · Sole Sponsor Takeover">
+<meta name="twitter:description" content="Once a month, one brand owns She Buys Travel entirely — every banner, every email, every impression.">
+<meta name="twitter:image" content="https://shebuystakeover.com/share-image.jpg">
 <style>
   :root{
     --navy:#1b2a4a;
@@ -128,12 +144,14 @@
     color:#6b6656;
     margin-top:8px;
   }
+  .seen-composite{display:none;}
+  .seen-composite img{width:100%;height:auto;display:block;}
   @media (max-width:600px){
     html{font-size:17px;}
-    .seen-on{margin-bottom:22px;}
-    .seen-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto;}
-    .seen-thumb img{border-radius:6px;box-shadow:0 3px 8px rgba(27,42,74,.14);}
-    .seen-thumb .lbl{font-size:.56rem;letter-spacing:.02em;line-height:1.2;margin-top:5px;}
+    .seen-on{margin-bottom:18px;}
+    .seen-on .eyebrow{margin-bottom:12px;}
+    .seen-grid{display:none;}
+    .seen-composite{display:block;width:100%;max-width:300px;margin:0 auto;}
   }
 
   /* intro / Kim message */
@@ -420,9 +438,17 @@
   /* audience proof */
   .proof-note{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.74rem;color:#9a927f;text-align:center;max-width:640px;margin:16px auto 0;font-style:italic;}
   .stat .num.placeholder{color:#c1b8a2;}
-  .stats-row.proof-stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:780px;}
-  .proof-chart{margin:24px auto 0;max-width:560px;}
-  .proof-chart img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(27,42,74,.14);}
+  .stat .hhi-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.82rem;color:#6b6656;margin-top:8px;}
+  .stat .hhi-sub strong{color:var(--coral);}
+  /* trust band */
+  section.trust{background:var(--navy);}
+  section.trust .section-title{color:#fff;}
+  .pull-quote{max-width:820px;margin:0 auto 34px;font-family:'Georgia',serif;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;color:#eef1f6;font-style:italic;text-align:center;}
+  .pull-quote cite{display:block;margin-top:18px;font-family:'Helvetica Neue',Arial,sans-serif;font-style:normal;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:#aeb8cc;}
+  .logo-wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;max-width:900px;margin:0 auto;}
+  .logo-wall .tile{background:#fff;border-radius:10px;height:74px;display:flex;align-items:center;justify-content:center;padding:0 22px;box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .logo-wall .tile img{max-height:38px;width:auto;display:block;}
+  .logo-note{text-align:center;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.78rem;color:#8f9ab4;margin-top:22px;font-style:italic;}
 
   /* takeover showcase */
   .showcase{display:flex;gap:26px;align-items:flex-start;justify-content:center;max-width:920px;margin:8px auto 0;}
@@ -499,15 +525,10 @@
     <text x="562" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="22" fill="#f0895e">®</text>
     <text x="368" y="166" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="46" fill="#f0895e" letter-spacing="2">travel</text>
   </svg>
-  <div class="eyebrow">Part of SHE Media · Publishing since 2006</div>
+  <div class="eyebrow">Publishing since 2006</div>
   <h1>The Sole Sponsor Takeover</h1>
-  <p class="sub" style="margin-bottom:6px;">She's authentic, she's influential, and she's almost impossible to reach at scale.<br>
+  <p class="sub">Influential, authentic, and almost impossible to reach at scale.<br>
     Until now.</p>
-  <p class="sub">One brand. Every page. Every email. Thirty days. Zero competitors.</p>
-  <div class="cta-wrap">
-    <a href="request.html" class="cta-btn">See what's available</a>
-    <div class="cta-note">One sponsor per month, September 2026 through January 2027.</div>
-  </div>
 </header>
 
 <section class="intro-section">
@@ -526,7 +547,6 @@
     <div class="kim-meta">
       <div class="name">A Message From Kim</div>
       <div class="title">Publisher, She Buys Travel</div>
-      <div class="title" style="margin-top:6px;font-style:italic;">Placeholder script, final video to come from Kim</div>
     </div>
   </div>
   <div class="divider"></div>
@@ -555,15 +575,13 @@
       <div class="lbl">US Travel-Intent Audience</div>
     </div>
   </div>
-  <div class="stats-row proof-stats" style="margin-top:20px;">
+  <div class="stats-row" style="margin-top:20px;">
     <div class="stat"><div class="num">42%</div><div class="lbl">Email Open Rate</div></div>
     <div class="stat"><div class="num">4.2%</div><div class="lbl">Email Click Rate</div></div>
     <div class="stat"><div class="num">35–60</div><div class="lbl">Core Age Range</div></div>
+    <div class="stat"><div class="num">69%</div><div class="lbl">Audience HHI $100K+</div><div class="hhi-sub"><strong>38%</strong> at $150K+</div></div>
   </div>
-  <figure class="proof-chart">
-    <img src="hhi-distribution.jpg" alt="Estimated household income of the She Buys Travel audience: 9% under $75,000, 22% from $75,000 to $99,999, 31% from $100,000 to $149,999, and 38% at $150,000 or more" width="900" height="503" loading="lazy" decoding="async">
-  </figure>
-  <p class="proof-note">Estimated household income of the audience. Nearly seven in ten sit at $100,000 or higher, and 38% at $150,000 or higher.</p>
+  <p class="proof-note">Household income is estimated.</p>
 </section>
 
 <section class="alt">
@@ -575,8 +593,8 @@
       <p>Full-screen video on desktop, high-impact takeover on mobile, shown strategically to keep our brand and yours in a positive, memorable light.</p>
     </div>
     <div class="owns-card">
-      <h3>100% Share of Voice, Ad Density Intentionally Reduced</h3>
-      <p>Every banner position site-wide, with ad density deliberately reduced. One brand in clean space, never a cluttered stack.</p>
+      <h3>100% Share of Voice</h3>
+      <p>Every banner position site-wide belongs to you, with overall ad density deliberately reduced so your message runs in clean, uncrowded space.</p>
     </div>
     <div class="owns-card">
       <h3>Sole-Sponsor Designation</h3>
@@ -662,6 +680,22 @@
   </div>
 </section>
 
+<section class="trust">
+  <h2 class="section-title">Brands and Their Agencies Trust Us</h2>
+  <blockquote class="pull-quote">
+    "She Buys Travel has been more than just a publisher, a true win/win partnership. The content is engaging, their processes streamlined, and their media-buying expertise adds a unique capability. All of that adds up to stellar performance and happy clients."
+    <cite>Matthew Simonides &middot; Group Director, Affiliate &middot; Horizon Media</cite>
+  </blockquote>
+  <div class="logo-wall">
+    <div class="tile"><img src="logo-disney.png" alt="Disney" loading="lazy" decoding="async"></div>
+    <div class="tile"><img src="logo-marriott.png" alt="Marriott" loading="lazy" decoding="async"></div>
+    <div class="tile"><img src="logo-southwest.png" alt="Southwest" loading="lazy" decoding="async"></div>
+    <div class="tile"><img src="logo-verizon.png" alt="Verizon" loading="lazy" decoding="async"></div>
+    <div class="tile"><img src="logo-charlotte.png" alt="Charlotte Tilbury" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="logo-note">A selection of brands that have run across the network.</p>
+</section>
+
 <section>
   <h2 class="section-title">How the Takeover Works</h2>
   <p class="section-lede">One brand owns the month. Claim it outright at the set price, or win it at auction. A claim closes the month the moment it is made.</p>
@@ -675,8 +709,8 @@
     <div class="way-card secondary">
       <div class="kicker">Or win it at auction</div>
       <h3>Bid your best</h3>
-      <p>Access like this is worth competing for, so contested months go to auction. It runs sealed and second-price, the format platforms like Google and Meta are known for: bid the most the month is worth to you, and if you win, you pay just $100 over the next-highest bid, never your full max.</p>
-      <p class="fine">So bid your true number. Example: you bid $8,000, the next bid sits at $6,000, you win the month at $6,100. Win, and you have 48 hours to sign. A claim can still take the month before the auction closes.</p>
+      <p>If a month isn't taken at the set price, it goes to auction — the same way most media is bought today. It's a second-price format like the ones Google and Meta are known for: bid what the month is worth to you, and if you win, you pay just $100 over the next-highest bid, never your full max.</p>
+      <p class="fine">So bid your true number. Example: you bid $8,000, the next bid sits at $6,000, you win the month at $6,100. Win, and you have 48 hours to sign. Note: someone can still claim the month outright before the auction ends.</p>
     </div>
   </div>
 
@@ -720,24 +754,6 @@
 </section>
 
 <section class="video-section">
-  <div class="seen-on">
-    <span class="eyebrow">As Seen On</span>
-    <div class="seen-grid">
-      <div class="seen-thumb">
-        <img src="press-fox11.jpg" alt="Kim on Fox 11 Travel Tips segment" width="600" height="338" loading="lazy" decoding="async">
-        <div class="lbl">Fox 11 · Travel Tips</div>
-      </div>
-      <div class="seen-thumb">
-        <img src="press-goodday-la.jpg" alt="Kim on Good Day LA" width="600" height="338" loading="lazy" decoding="async">
-        <div class="lbl">Good Day LA</div>
-      </div>
-      <div class="seen-thumb">
-        <img src="press-goodday-la-plus.jpg" alt="Kim on Good Day LA" width="600" height="338" loading="lazy" decoding="async">
-        <div class="lbl">Good Day LA+</div>
-      </div>
-    </div>
-  </div>
-
   <h2 class="section-title" style="text-align:center;">And Now For Some Sizzle</h2>
   <p class="section-lede" style="text-align:center;margin-left:auto;margin-right:auto;">Stats, facts, and clips. The full sizzle reel is right below.</p>
   <div class="video-frame">
@@ -749,14 +765,14 @@
       Your browser does not support the video tag.
     </video>
   </div>
-  <p class="video-caption">Full stats and the sizzle reel are on this page. To take a month, use the button below.</p>
+  <p class="video-caption">Like what you see? Claim or bid on a month below.</p>
   <div class="cta-wrap">
     <a href="request.html" class="cta-btn">Claim a month</a>
   </div>
 </section>
 
 <footer>
-  <div class="eyebrow">She Buys Travel · Part of SHE Media</div>
+  <div class="eyebrow">She Buys Travel</div>
   <h3>Own the month.</h3>
   <p>One sponsor per month, September 2026 through January 2027.</p>
   <p class="contact-line">Kim Orlando, Publisher · K.Orlando@shebuystravel.com</p>
