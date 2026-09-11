@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shebuystakeover.com/">
 <meta property="og:title" content="SheBuysTravel · Sole Sponsor Takeover">
-<meta property="og:description" content="Once a month, one brand owns the display across SheBuysTravel. Every banner, every ad impression, and no competitor anywhere. A word from publisher Kim on how the takeover works.">
+<meta property="og:description" content="Once a month, one brand owns all of SheBuysTravel. Every banner, four newsletters, and custom content that lives for 6+ months. 100% share of voice against one of the most valuable audiences online. A word from publisher Kim on how the takeover works.">
 <meta property="og:image" content="https://shebuystakeover.com/share-image.jpg">
 <meta property="og:image:secure_url" content="https://shebuystakeover.com/share-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Kim, Publisher of SheBuysTravel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SheBuysTravel · Sole Sponsor Takeover">
-<meta name="twitter:description" content="Once a month, one brand owns the display across SheBuysTravel. Every banner, every ad impression, and no competitor anywhere.">
+<meta name="twitter:description" content="Once a month, one brand owns all of SheBuysTravel. Every banner, four newsletters, and custom content that lives for 6+ months. 100% share of voice against one of the most valuable audiences online.">
 <meta name="twitter:image" content="https://shebuystakeover.com/share-image.jpg">
 <style>
   :root{
@@ -145,7 +145,7 @@
   .seen-composite{display:none;}
   .seen-composite img{width:100%;height:auto;display:block;}
   @media (max-width:600px){
-    html{font-size:17px;}
+    html{font-size:19px;}
     .seen-on{margin-bottom:18px;}
     .seen-on .eyebrow{margin-bottom:12px;}
     .seen-grid{display:none;}
@@ -488,17 +488,16 @@
 
   @media (max-width:760px){
     header.hero .logo-svg{width:clamp(140px,52vw,200px);margin-bottom:16px;}
-    header.hero{padding:32px 20px 40px;}
-    section{padding:40px 20px;}
+    header.hero{padding:32px 20px 28px;}
+    section{padding:28px 20px;}
     .stats-row{grid-template-columns:1fr 1fr;}
     .owns-grid{grid-template-columns:1fr;}
     .points{grid-template-columns:1fr;}
-    table.comp{font-size:.82rem;}
+    table.comp{font-size:.9rem;}
     .timeline{flex-wrap:wrap;gap:16px;}
     .timeline .slot{flex:1 1 30%;}
   }
   @media (max-width:420px){
-    .stats-row{grid-template-columns:1fr;}
     dl.terms{grid-template-columns:1fr;row-gap:4px;}
     dl.terms dd{margin-bottom:10px;}
   }
@@ -586,6 +585,110 @@
     .showcase .desktop-shot{flex:1.25 1 0;}
     .showcase .phone-shot{flex:1 1 0;max-width:none;}
   }
+  /* floating mobile claim button (phones only) */
+  .mobile-claim-bar{display:none;}
+  @media (max-width:600px){
+    .mobile-claim-bar{
+      display:block;
+      position:fixed;
+      left:16px;
+      bottom:calc(16px + env(safe-area-inset-bottom));
+      z-index:900;
+    }
+    .mobile-claim-bar a{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      width:94px;
+      height:94px;
+      font-family:'Helvetica Neue', Arial, sans-serif;
+      font-weight:700;
+      font-size:.9rem;
+      line-height:1.15;
+      letter-spacing:.01em;
+      text-decoration:none;
+      color:#fff;
+      background:var(--coral);
+      border-radius:14px;
+      box-shadow:0 8px 20px rgba(232,100,60,.34);
+    }
+  }
+  /* sticky desktop pricing bar (hidden on phones, mobile-claim-bar covers that) */
+  .desktop-claim-bar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:900;
+    background:var(--coral);
+    padding:12px 20px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);
+    transform:translateY(100%);
+    transition:transform .25s ease;
+  }
+  .desktop-claim-bar.visible{transform:translateY(0);}
+  .desktop-claim-bar span{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:.88rem;
+    color:#fff;
+    font-weight:600;
+  }
+  .desktop-claim-bar a{
+    display:inline-block;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:700;
+    font-size:.82rem;
+    letter-spacing:.02em;
+    text-decoration:none;
+    color:#fff;
+    background:var(--navy);
+    padding:9px 20px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  @media (max-width:600px){
+    .desktop-claim-bar{display:none;}
+  }
+  html{scroll-behavior:smooth;}
+  /* Kim video play button overlay */
+  .kim-play{
+    position:absolute;
+    left:50%;
+    top:80%;
+    transform:translate(-50%,-50%);
+    width:60px;
+    height:60px;
+    border:0;
+    border-radius:50%;
+    background:var(--coral);
+    box-shadow:0 10px 26px rgba(0,0,0,.38);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    transition:transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .kim-play:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 14px 30px rgba(0,0,0,.44);}
+  .kim-play svg{width:32px;height:32px;fill:#fff;margin-left:4px;}
+  .sizzle-play{top:50%;}
+  .kim-play.hidden{display:none;}
+  .acc-panel-body .mockup-caption{color:#9a927f;font-size:.8rem;}
+  .intro-credit{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:.9rem;
+    color:#6b6656;
+    letter-spacing:.01em;
+    margin:0 auto 24px;
+    max-width:520px;
+  }
+  @media (max-width:600px){ .hide-mobile{display:none;} }
 </style>
 </head>
 <body>
@@ -618,30 +721,32 @@
 </header>
 
 <section class="intro-section">
+  <h2 class="section-title" style="margin-top:0;margin-bottom:8px;font-size:clamp(1.4rem,3.6vw,1.7rem);">A Rare Opportunity</h2>
+  <p class="intro-credit">Direct from Kim Orlando, Founder and Publisher of SheBuysTravel</p>
   <div class="kim-card">
-    <div class="kim-meta" style="margin-top:0;margin-bottom:16px;">
-      <div class="name">A Message From Kim Orlando</div>
-      <div class="title">Publisher, SheBuysTravel</div>
-    </div>
     <div class="kim-frame">
       <video
-        controls
-        preload="metadata"
+        id="kimVideo"
+        preload="none"
+        poster="kim-poster.jpg"
+        playsinline
         style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f1830;">
         <source src="kim-message.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
+      <button type="button" class="kim-play" id="kimPlay" aria-label="Play Kim's message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
     </div>
     <p class="video-caption" style="text-align:center;margin-top:14px;">Check out the dates below to claim your month.</p>
   </div>
-  <h2 class="section-title" style="margin-top:38px;">A Rare Opportunity, Direct From the Publisher</h2>
-  <p class="section-lede">Once a month, one brand owns the display across SheBuysTravel. Every banner, every ad impression, and no competitor anywhere. Here is a quick word from Kim on why this month matters and how the takeover works.</p>
+  <p class="section-lede" style="text-align:left;">Each month, one brand owns all display inventory on the site, plus premium placement in four newsletters sent to our full list, and a custom content integration that lives for 6+ months.</p>
   <div class="divider"></div>
 </section>
 
 <section>
   <h2 class="section-title">Travel is how you reach her. It is not the limit of what she buys.</h2>
-  <p class="section-lede">She is a decision-maker, not a demographic. She buys for herself and/or her family and her purchases extend well beyond the trip. A destination inspires what she packs, wears and upgrades, from luggage and apparel to technology and home products. Travel connects those decisions. For one month, your brand can own that connection.</p>
+  <p class="section-lede">She is a decision-maker. She buys for herself and/or her family and her purchases extend well beyond the trip. <span class="hide-mobile">A destination inspires what she packs, wears and upgrades, from luggage and apparel to technology and home products. Travel connects those decisions. For one month, your brand can own that connection.</span></p>
   <div class="stats-row">
     <div class="stat">
       <div class="num">12,000</div>
@@ -673,21 +778,6 @@
   <h2 class="section-title">What the Sponsor Owns</h2>
   <p class="section-lede">Every touchpoint on the site, for the full month. No shared inventory, no cluttered stack.</p>
   <div class="owns-accordion">
-    <div class="acc-item open">
-      <button type="button" class="acc-head" aria-expanded="true" aria-controls="acc-p1">
-        <span class="acc-title">Custom Content Integration</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-p1">
-        <div class="acc-panel-inner">
-          <div class="acc-panel-body">
-            <p>One sponsored post on the site, four Pinterest pins, and four sponsored Facebook posts, produced with the SheBuysTravel editorial voice her audience already trusts. Content that keeps working in search and social long after your month closes.</p>
-            <p>The sponsored post stays live on the site for a minimum of six months after your flight ends, so a one-month buy earns you a half-year of shelf life.</p>
-            <span class="shelf-pill"><span class="dot" aria-hidden="true"></span>Lives on-site 6+ months after your month ends</span>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="acc-item">
       <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p3">
         <span class="acc-title">Sole-Sponsor Designation</span>
@@ -698,6 +788,37 @@
           <div class="acc-panel-body">
             <p>A tasteful line names you as the month's featured sponsor, and your sponsored content runs in one editorial category in the SheBuysTravel voice. Category exclusivity means no competing brand runs anywhere on the site or in the newsletters during your month. You own your category, on the page and in the inbox.</p>
             <p class="acc-quote">"One brand. One month. This one's yours."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p2">
+        <span class="acc-title">100% Share of Voice</span>
+        <span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-panel" id="acc-p2">
+        <div class="acc-panel-inner">
+          <div class="acc-panel-body">
+            <p>Every banner position site-wide belongs to you, with overall ad density deliberately reduced so your message runs in clean, uncrowded space.</p>
+
+  <div class="showcase">
+    <figure class="shot desktop-shot">
+      <button type="button" class="shot-btn" data-lightbox="takeover-desktop.jpg" data-alt="Example desktop takeover of SheBuysTravel by a single sponsor" aria-label="Enlarge the desktop takeover example">
+        <img src="takeover-desktop.jpg" alt="Example desktop takeover of SheBuysTravel by a single sponsor" width="960" height="524" loading="lazy" decoding="async">
+        <span class="shot-zoom" aria-hidden="true">&#10530;</span>
+      </button>
+      <figcaption class="shot-cap">Desktop &middot; tap to enlarge</figcaption>
+    </figure>
+    <figure class="shot phone-shot">
+      <button type="button" class="shot-btn" data-lightbox="takeover-mobile.jpg" data-alt="Example mobile takeover of SheBuysTravel by a single sponsor" aria-label="Enlarge the mobile takeover example">
+        <img src="takeover-mobile.jpg" alt="Example mobile takeover of SheBuysTravel by a single sponsor" width="700" height="908" loading="lazy" decoding="async">
+        <span class="shot-zoom" aria-hidden="true">&#10530;</span>
+      </button>
+      <figcaption class="shot-cap">Mobile &middot; tap to enlarge</figcaption>
+    </figure>
+  </div>
+  <p class="mockup-caption">One brand across the full page, on desktop and in her hand, where most of this audience reads. Aurora Sky is a fictional brand shown for illustration.</p>
           </div>
         </div>
       </div>
@@ -723,43 +844,26 @@
       </div>
     </div>
     <div class="acc-item">
-      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p2">
-        <span class="acc-title">100% Share of Voice</span>
+      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-p1">
+        <span class="acc-title">Custom Content Integration</span>
         <span class="acc-icon" aria-hidden="true"></span>
       </button>
-      <div class="acc-panel" id="acc-p2">
+      <div class="acc-panel" id="acc-p1">
         <div class="acc-panel-inner">
           <div class="acc-panel-body">
-            <p>Every banner position site-wide belongs to you, with overall ad density deliberately reduced so your message runs in clean, uncrowded space.</p>
+            <p>One sponsored post on the site, four Pinterest pins, and four sponsored Facebook posts, produced with the SheBuysTravel editorial voice her audience already trusts. Content that keeps working in search and social long after your month closes.</p>
+            <p>The sponsored post stays live on the site for a minimum of six months after your flight ends, so a one-month buy earns you a half-year of shelf life.</p>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="showcase">
-    <figure class="shot desktop-shot">
-      <button type="button" class="shot-btn" data-lightbox="takeover-desktop.jpg" data-alt="Example desktop takeover of SheBuysTravel by a single sponsor" aria-label="Enlarge the desktop takeover example">
-        <img src="takeover-desktop.jpg" alt="Example desktop takeover of SheBuysTravel by a single sponsor" width="960" height="524" loading="lazy" decoding="async">
-        <span class="shot-zoom" aria-hidden="true">&#10530;</span>
-      </button>
-      <figcaption class="shot-cap">Desktop &middot; tap to enlarge</figcaption>
-    </figure>
-    <figure class="shot phone-shot">
-      <button type="button" class="shot-btn" data-lightbox="takeover-mobile.jpg" data-alt="Example mobile takeover of SheBuysTravel by a single sponsor" aria-label="Enlarge the mobile takeover example">
-        <img src="takeover-mobile.jpg" alt="Example mobile takeover of SheBuysTravel by a single sponsor" width="700" height="908" loading="lazy" decoding="async">
-        <span class="shot-zoom" aria-hidden="true">&#10530;</span>
-      </button>
-      <figcaption class="shot-cap">Mobile &middot; tap to enlarge</figcaption>
-    </figure>
-  </div>
-  <p class="mockup-caption">One brand across the full page, on desktop and in her hand, where most of this audience reads. Aurora Sky is a fictional brand shown for illustration.</p>
 </section>
 
 <section class="trust">
   <h2 class="section-title">Brands and Their Agencies Trust Us</h2>
   <blockquote class="pull-quote">
-    "SheBuysTravel has been more than just a publisher, a true win/win partnership. The content is engaging, their processes streamlined, and their media-buying expertise adds a unique capability. All of that adds up to stellar performance and happy clients."
+    "SheBuysTravel has been more than just a publisher, a true win/win partnership. The content is engaging ... and it all adds up to stellar performance and happy clients."
     <cite>Matthew Simonides &middot; Group Director, Affiliate &middot; Horizon Media</cite>
   </blockquote>
   <div class="logo-wall">
@@ -777,19 +881,24 @@
   <p class="section-lede" style="text-align:center;margin-left:auto;margin-right:auto;">A quick look at the women behind the numbers.</p>
   <div class="video-frame">
     <video
-      controls
-      preload="metadata"
+      id="sizzleVideo"
+      preload="none"
+      poster="sizzle-poster.jpg"
+      playsinline
       style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f1830;">
       <source src="SBTsizzle26.mp4" type="video/mp4">
       Your browser does not support the video tag.
     </video>
+    <button type="button" class="kim-play sizzle-play" id="sizzlePlay" aria-label="Play the sizzle reel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
   </div>
   <p class="video-caption">Like what you see? Claim your month below.</p>
 </section>
 
 <section>
   <h2 class="section-title">Where SheBuysTravel Sits</h2>
-  <p class="section-lede">Travel media for women is not a single audience. The category divides by life stage and motivation. Set against its closest comparables, SheBuysTravel holds a distinct and commercially valuable position: the person who controls the household's travel spend.</p>
+  <p class="section-lede"><span class="hide-mobile">Travel media for women is not a single audience. The category divides by life stage and motivation. Set against its closest comparables, </span>SheBuysTravel holds a distinct and commercially valuable position: the person who controls the household's travel spend.</p>
   <div class="table-scroll">
   <table class="comp">
     <thead>
@@ -820,14 +929,13 @@
   </div>
 </section>
 
-<section>
-  <h2 class="section-title">How the Takeover Works</h2>
-  <p class="section-lede">One brand owns the month. Every banner, every ad impression across the site, and no competitor anywhere. Four months, four sponsors. Claim yours at the set price and it comes off the board that day.</p>
+<section id="pricing">
+  <h2 class="section-title" style="margin-bottom:28px;">How the Takeover Works</h2>
   <div class="claim-explainer">
     <div class="way-card primary">
       <div class="kicker">Claim it now</div>
       <h3>Set price. Whole month. Yours.</h3>
-      <p>Choose your month and claim it at the set price. It comes off the board that day. You own every banner site-wide, headline the newsletters, and no competitor runs anywhere. One brand, one month.</p>
+      <p>Choose your month and claim it at the set price. It comes off the board that day, held for you while we finalize. We send a short letter of intent to complete and set up a quick call to lock in the details. You own every banner site-wide, get premium placement in four newsletters, and a custom content package including four Pinterest pins and four sponsored Facebook posts that lives for 6+ months. 100% share of voice across every banner site-wide.</p>
       <p class="fine">First to claim holds the month. When it is gone, it is gone.</p>
     </div>
   </div>
@@ -839,6 +947,7 @@
         <li><span>Ad impressions</span><b>~450k</b></li>
         <li><span>Newsletters</span><b>4</b></li>
         <li><span>Custom content</span><b>6+ months</b></li>
+        <li><span>Social posts</span><b>4 Pin + 4 FB</b></li>
         <li><span>Share of voice</span><b>100%</b></li>
       </ul>
       <div class="secure">$9,300</div>
@@ -850,6 +959,7 @@
         <li><span>Ad impressions</span><b>~340k</b></li>
         <li><span>Newsletters</span><b>4</b></li>
         <li><span>Custom content</span><b>6+ months</b></li>
+        <li><span>Social posts</span><b>4 Pin + 4 FB</b></li>
         <li><span>Share of voice</span><b>100%</b></li>
       </ul>
       <div class="secure">$9,350</div>
@@ -861,6 +971,7 @@
         <li><span>Ad impressions</span><b>~430k</b></li>
         <li><span>Newsletters</span><b>4</b></li>
         <li><span>Custom content</span><b>6+ months</b></li>
+        <li><span>Social posts</span><b>4 Pin + 4 FB</b></li>
         <li><span>Share of voice</span><b>100%</b></li>
       </ul>
       <div class="secure">$10,800</div>
@@ -872,19 +983,14 @@
         <li><span>Ad impressions</span><b>~545k</b></li>
         <li><span>Newsletters</span><b>4</b></li>
         <li><span>Custom content</span><b>6+ months</b></li>
+        <li><span>Social posts</span><b>4 Pin + 4 FB</b></li>
         <li><span>Share of voice</span><b>100%</b></li>
       </ul>
-      <div class="secure">$10,510</div>
+      <div class="secure">$11,875</div>
       <div class="badge available">Available</div>
     </div>
   </div>
   <div class="board-note">
-    <p class="bn-lead">Every month includes:</p>
-    <ul>
-      <li>One piece of custom content, live on the site for six months or more after your flight.</li>
-      <li>Four newsletter placements to the full subscriber list.</li>
-      <li>100% share of voice across every banner site-wide.</li>
-    </ul>
     <p>Each month's price reflects a 15% saving versus buying the display, newsletter, and custom content separately. December is peak holiday booking season and January closes on the year's strongest traffic.</p>
     <p>Open to direct brands and approved agency partners. Reserve two or more months and save an additional 9%.</p>
   </div>
@@ -901,6 +1007,13 @@
   <p class="contact-line">Kim Orlando, Publisher · K.Orlando@shebuystravel.com</p>
   <div class="cta-wrap"><a href="request.html" class="cta-btn">See what's available</a></div>
 </footer>
+
+<div class="mobile-claim-bar"><a href="request.html">Claim your month</a></div>
+
+<div class="desktop-claim-bar" id="desktopClaimBar">
+  <span>Ready to claim a month?</span>
+  <a href="#pricing">See pricing &amp; packages</a>
+</div>
 
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
   <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
@@ -940,6 +1053,42 @@
       }
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('kimVideo');
+  var btn=document.getElementById('kimPlay');
+  if(!v||!btn)return;
+  btn.addEventListener('click',function(){ btn.classList.add('hidden'); v.setAttribute('controls',''); v.play(); });
+  v.addEventListener('play',function(){ btn.classList.add('hidden'); });
+  v.addEventListener('ended',function(){ v.removeAttribute('controls'); btn.classList.remove('hidden'); });
+})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('sizzleVideo');
+  var btn=document.getElementById('sizzlePlay');
+  if(!v||!btn)return;
+  btn.addEventListener('click',function(){ btn.classList.add('hidden'); v.setAttribute('controls',''); v.play(); });
+  v.addEventListener('play',function(){ btn.classList.add('hidden'); });
+  v.addEventListener('ended',function(){ v.removeAttribute('controls'); btn.classList.remove('hidden'); });
+})();
+</script>
+
+<script>
+(function(){
+  var bar=document.getElementById('desktopClaimBar');
+  if(!bar)return;
+  var hero=document.querySelector('header.hero');
+  var threshold=hero?hero.offsetHeight:400;
+  function toggle(){
+    if(window.scrollY>threshold) bar.classList.add('visible');
+    else bar.classList.remove('visible');
+  }
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
 })();
 </script>
 
