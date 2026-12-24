@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="512x512" href="/favicon-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FE9N3JWSGN"></script>
+<script src="/analytics.js"></script>
+<title>Make Your Own 80s Music Game | 80sMusicGame.com</title>
+<meta name="description" content="Build your own 80s music trivia game and send it to Len. The best ones get played on 80sMusicGame.com.">
+<link rel="canonical" href="https://80smusicgame.com/makeagame.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://80smusicgame.com/makeagame.html">
+<meta property="og:title" content="Make Your Own 80s Music Game">
+<meta property="og:description" content="Build your own 80s music trivia game and send it to Len. The best ones get played on 80sMusicGame.com.">
+<meta property="og:image" content="https://raw.githubusercontent.com/80sGrid/80sMusicGame/main/images/header26.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{overflow-x:clip;}
+body{font-family:Arial,sans-serif;margin:0;min-height:100vh;padding:20px;color:#333;line-height:1.5;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);}
+.container{background:#fff;padding:30px;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-width:700px;margin:0 auto;}
+.logo-img{display:block;width:100%;height:auto;margin-bottom:18px;}
+h1{font-family:'Oxanium',Arial,sans-serif;color:#ff006e;text-align:center;font-size:2.3em;line-height:1.1;margin:0 0 10px;text-wrap:balance;}
+.intro{text-align:center;max-width:520px;margin:0 auto 22px;}
+h2{font-family:'Oxanium',Arial,sans-serif;color:#8B00FF;font-size:1.3em;margin:32px 0 6px;}
+.hint{font-size:.9em;color:#5c5c6b;margin:0 0 12px;}
+.rules{background:#f8f9ff;border:1.5px solid #dcdff0;border-radius:12px;padding:16px 18px;}
+.rules h2{margin-top:0;}
+.rules ul{margin:0;padding-left:20px;}
+.rules li{margin:6px 0;}
+.example{border-top:1.5px solid #dcdff0;margin-top:14px;padding-top:12px;font-size:.92em;}
+.example p{margin:0 0 4px;}
+label,.lab{display:block;font-weight:bold;font-size:.92em;margin:12px 0 4px;}
+.opt{font-weight:normal;color:#5c5c6b;}
+input[type=text],input[type=email],textarea{width:100%;font:16px Arial,sans-serif;padding:11px 12px;border:2px solid #c9cde0;border-radius:8px;background:#fff;color:#222;}
+textarea{min-height:80px;resize:vertical;}
+::placeholder{color:#737383;opacity:1;}
+input:focus,textarea:focus{outline:none;border-color:#8B00FF;box-shadow:0 0 0 3px rgba(139,0,255,.18);}
+button:focus-visible,a:focus-visible{outline:3px solid #1E90FF;outline-offset:2px;}
+.bad{border-color:#d6002f !important;background:#fff5f7 !important;}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;}
+.labels label{font-weight:normal;margin-top:8px;}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;}
+.hd,.sq{border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 5px;min-width:0;overflow-wrap:anywhere;font-weight:bold;line-height:1.25;}
+.hd{color:#fff;font-size:.85em;min-height:64px;}
+.c0{background:#d6006f;}.c1{background:#0a6fc2;}.c2{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;}.r{background:#7a00e0;}
+.sq{font:bold .85em/1.25 Arial,sans-serif;background:#f8f9fa;border:2px solid #cfd4da;color:#7a00e0;min-height:88px;cursor:pointer;}
+.sq:hover{border-color:#8B00FF;}
+.sq.part{border-style:dashed;border-color:#b36b00;color:#8a5200;background:#fffaf0;}
+.sq.done{background:#d4edda;border-color:#28a745;color:#14532d;}
+.sq.on{border:3px solid #8B00FF;box-shadow:0 0 12px rgba(139,0,255,.45);}
+.sq.miss{border-color:#d6002f;background:#fff5f7;color:#b00026;}
+.count{text-align:center;font-weight:bold;margin:12px 0 0;}
+.editor{border:2px solid #8B00FF;border-radius:12px;padding:16px 18px 18px;margin-top:14px;scroll-margin-top:12px;}
+.editor h3{margin:0;font-size:1.1em;color:#7a00e0;overflow-wrap:anywhere;}
+.right input{border-color:#28a745;}
+.wrongs{display:grid;gap:8px;}
+.next{display:block;width:100%;margin-top:14px;padding:13px;border:none;border-radius:10px;background:#5367d5;color:#fff;font:bold 1em Arial,sans-serif;cursor:pointer;}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;padding:0;margin:0;min-width:0;}
+.diff label{margin:0;position:relative;cursor:pointer;}
+.diff input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
+.diff span{display:block;text-align:center;padding:14px 4px;border:2px solid #c9cde0;border-radius:10px;font-size:1.05em;}
+.diff input:focus-visible+span{outline:3px solid #1E90FF;outline-offset:2px;}
+.diff input:checked+.e{background:#1e7e34;border-color:#1e7e34;color:#fff;}
+.diff input:checked+.m{background:#FFC400;border-color:#d99a00;color:#000;}
+.diff input:checked+.h{background:#c81e3a;border-color:#c81e3a;color:#fff;}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:20px 0 0;}
+.agree input{width:22px;height:22px;flex:none;margin:0;accent-color:#8B00FF;}
+#send{display:block;width:100%;margin-top:18px;padding:17px;border:none;border-radius:14px;color:#fff;background:linear-gradient(135deg,#e0007a,#8B00FF);font:700 1.2em 'Oxanium',Arial,sans-serif;cursor:pointer;}
+#send:disabled{opacity:.6;cursor:default;}
+#msg{color:#b00026;font-weight:bold;margin:12px 0 0;}
+.saved{text-align:center;font-size:.85em;color:#5c5c6b;margin:10px 0 0;}
+.hp{position:absolute;left:-9999px;}
+#thanks{text-align:center;padding:10px 0 20px;}
+#thanks a,#thanks button{display:block;width:100%;max-width:380px;margin:12px auto 0;padding:14px;border-radius:12px;font:bold 1em Arial,sans-serif;cursor:pointer;text-decoration:none;}
+#thanks a{background:linear-gradient(135deg,#e0007a,#8B00FF);color:#fff;}
+#thanks button{background:#fff;color:#7a00e0;border:2px solid #8B00FF;}
+.foot{margin-top:30px;padding-top:20px;border-top:2px solid rgba(102,126,234,.2);display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:.85em;}
+.foot a{color:#8B00FF;font-weight:bold;text-decoration:none;}
+[hidden]{display:none !important;}
+@media (max-width:540px){
+  body{padding:10px;}
+  .container{padding:15px;}
+  h1{font-size:1.9em;}
+  .labels{grid-template-columns:1fr;}
+  .grid{gap:6px;}
+  .hd,.sq{font-size:.76em;padding:6px 3px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="/"><img src="/images/header26.jpg" alt="80sMusicGame.com home" class="logo-img"></a>
+
+  <div id="thanks" tabindex="-1" hidden>
+    <h1>Got it. Thank you!</h1>
+    <p>Your game is on its way to Len. If it gets picked, you'll see it on 80sMusicGame.com with your name on it.</p>
+    <a href="/">Play today's game</a>
+    <button type="button" id="again">Make another game</button>
+  </div>
+
+  <form id="form" novalidate>
+    <h1>Make Your Own 80s Music Game</h1>
+    <p class="intro">Build a game, send it to Len, and you could see it on 80sMusicGame.com with your name on it.</p>
+
+    <section class="rules">
+      <h2>The rules</h2>
+      <ul>
+        <li><b>Keep it 80s.</b> Bands and musical artists should be from 1980 to 1990.</li>
+        <li><b>One game is nine squares.</b> You pick three categories for the top and three for the side. Each square is where two of them meet.</li>
+        <li><b>Give the right answer and three wrong ones</b> for every square. The right answer has to fit both categories.</li>
+        <li><b>Make the wrong answers really wrong.</b> The best ones fit one category but not the other.</li>
+        <li><b>Check your facts,</b> and go easy on questions about what year something came out.</li>
+        <li><b>Tell us if it's easy, medium or hard.</b></li>
+      </ul>
+      <div class="example">
+        <p><b>Example square:</b> Female Lead Singer + From the UK</p>
+        <p>✅ Right: Eurythmics</p>
+        <p>❌ Wrong: Heart, Blondie, Duran Duran</p>
+      </div>
+    </section>
+
+    <h2>1. Name your game</h2>
+    <label for="title">Game name</label>
+    <input type="text" id="title" maxlength="80" placeholder="Big Hair, Bigger Choruses" autocomplete="off">
+
+    <h2>2. Pick your six categories</h2>
+    <p class="hint">Keep them short, like "Had a #1 Hit" or "One-Word Name".</p>
+    <div class="labels">
+      <div><span class="lab">Across the top</span>
+        <label for="c0">Top 1</label><input type="text" id="c0" maxlength="50" autocomplete="off">
+        <label for="c1">Top 2</label><input type="text" id="c1" maxlength="50" autocomplete="off">
+        <label for="c2">Top 3</label><input type="text" id="c2" maxlength="50" autocomplete="off">
+      </div>
+      <div><span class="lab">Down the side</span>
+        <label for="r0">Side 1</label><input type="text" id="r0" maxlength="50" autocomplete="off">
+        <label for="r1">Side 2</label><input type="text" id="r1" maxlength="50" autocomplete="off">
+        <label for="r2">Side 3</label><input type="text" id="r2" maxlength="50" autocomplete="off">
+      </div>
+    </div>
+
+    <h2>3. Fill in the nine squares</h2>
+    <p class="hint">Tap a square, then add its answers in the box below. It turns green when it's finished.</p>
+    <div class="grid" id="grid"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="editor" id="editor">
+      <h3 id="edTitle"></h3>
+      <div class="right"><label for="right">✅ Right answer</label><input type="text" id="right" maxlength="80" autocomplete="off"></div>
+      <label for="also">Other right answers <span class="opt">(optional, separate with commas)</span></label>
+      <input type="text" id="also" maxlength="300" autocomplete="off">
+      <span class="lab">❌ Three wrong answers</span>
+      <div class="wrongs">
+        <input type="text" id="w0" maxlength="80" aria-label="Wrong answer 1" placeholder="Wrong answer 1" autocomplete="off">
+        <input type="text" id="w1" maxlength="80" aria-label="Wrong answer 2" placeholder="Wrong answer 2" autocomplete="off">
+        <input type="text" id="w2" maxlength="80" aria-label="Wrong answer 3" placeholder="Wrong answer 3" autocomplete="off">
+      </div>
+      <button type="button" class="next" id="next">Next square</button>
+    </div>
+
+    <h2>4. How hard is it?</h2>
+    <fieldset class="diff" id="diff" aria-label="How hard is your game?">
+      <label><input type="radio" name="difficulty" value="easy"><span class="e">Easy</span></label>
+      <label><input type="radio" name="difficulty" value="medium"><span class="m">Medium</span></label>
+      <label><input type="radio" name="difficulty" value="hard"><span class="h">Hard</span></label>
+    </fieldset>
+
+    <h2>5. About you</h2>
+    <label for="name">First name or nickname</label>
+    <input type="text" id="name" maxlength="60" autocomplete="nickname">
+    <label for="email">Email <span class="opt">(optional, only so Len can ask you about your game)</span></label>
+    <input type="email" id="email" maxlength="254" autocomplete="email">
+    <label for="notes">Anything else Len should know? <span class="opt">(optional)</span></label>
+    <textarea id="notes" maxlength="1000"></textarea>
+    <div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+
+    <label class="agree"><input type="checkbox" id="agree"><span>I made this game myself. 80sMusicGame.com can edit it and publish it with my first name or nickname.</span></label>
+    <button type="submit" id="send">Send My Game to Len</button>
+    <p id="msg" role="alert"></p>
+    <p class="saved">Your game saves on this device as you type, so you can finish it later.</p>
+  </form>
+
+  <nav class="foot">
+    <a href="/">Home</a><a href="/how.html">How2Play</a><a href="/about.html">About</a><a href="/privacy.html">Privacy Policy</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var SB_URL='https://owxtsagmzbwudxrnphmi.supabase.co';
+  var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93eHRzYWdtemJ3dWR4cm5waG1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1Njk4OTgsImV4cCI6MjA5MDE0NTg5OH0.s2vTqhIE0OwpCj_GjTjeM4VDO2Hm2GhiJavXAfvum_A';
+  var KEY='fanGameDraft';
+  var FIELDS=['title','c0','c1','c2','r0','r1','r2','name','email','notes'];
+  var $=function(id){return document.getElementById(id);};
+  var clean=function(s){return String(s||'').trim().replace(/\s+/g,' ');};
+  var same=function(s){return clean(s).toLowerCase();};
+  var cur=0, d;
+
+  function newId(){
+    if(window.crypto&&crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,function(){return Math.floor(Math.random()*16).toString(16);});
+  }
+  function blank(){
+    var o={id:newId(),difficulty:'',f:{},sq:[]};
+    for(var i=0;i<9;i++) o.sq.push({right:'',also:'',wrong:['','','']});
+    return o;
+  }
+  function load(){
+    try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.id&&o.f&&o.sq&&o.sq.length===9)return o;}catch(e){}
+    return blank();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+
+  function top(i){return clean(d.f['c'+i%3])||'Top '+(i%3+1);}
+  function side(i){return clean(d.f['r'+Math.floor(i/3)])||'Side '+(Math.floor(i/3)+1);}
+  function also(s){return s.also.split(',').map(clean).filter(Boolean);}
+  function repeated(s){
+    var rights=[s.right].concat(also(s)).map(same), wrongs=s.wrong.map(same).filter(Boolean);
+    return wrongs.some(function(w,i){return rights.indexOf(w)>-1||wrongs.indexOf(w)!==i;});
+  }
+  function done(s){return !!clean(s.right)&&s.wrong.every(clean)&&!repeated(s);}
+  function started(s){return !!(clean(s.right)||clean(s.also)||s.wrong.some(clean));}
+
+  var grid=$('grid');
+  function el(tag,cls){var e=document.createElement(tag);e.className=cls;grid.appendChild(e);return e;}
+  var tops=[],sides=[],squares=[];
+  el('div','');
+  for(var c=0;c<3;c++) tops.push(el('div','hd c'+c));
+  for(var i=0;i<9;i++){
+    if(i%3===0) sides.push(el('div','hd r'));
+    (function(n){
+      var b=el('button','sq');b.type='button';
+      b.addEventListener('click',function(){open(n,true);});
+      squares.push(b);
+    })(i);
+  }
+
+  function paint(){
+    var n=0;
+    tops.forEach(function(e,i){e.textContent=top(i);});
+    sides.forEach(function(e,i){e.textContent=side(i*3);});
+    squares.forEach(function(b,i){
+      var s=d.sq[i],ok=done(s),part=!ok&&started(s);
+      if(ok)n++;
+      b.className='sq'+(ok?' done':part?' part':'')+(i===cur?' on':'');
+      b.textContent=ok?clean(s.right):part?'Keep going':'Add';
+      b.setAttribute('aria-label',top(i)+' and '+side(i)+': '+(ok?'finished':part?'started':'empty'));
+      b.setAttribute('aria-pressed',i===cur);
+    });
+    $('count').textContent=n+' of 9 squares finished';
+    $('edTitle').textContent=top(cur)+' + '+side(cur);
+    $('next').textContent=n===9?'All nine squares are finished':'Next square';
+    $('next').hidden=n===9;
+  }
+  function open(n,go){
+    cur=n;var s=d.sq[n];
+    $('right').value=s.right;$('also').value=s.also;
+    [0,1,2].forEach(function(k){$('w'+k).value=s.wrong[k];});
+    ['right','w0','w1','w2'].forEach(function(id){$(id).classList.remove('bad');});
+    paint();
+    if(go){$('editor').scrollIntoView({block:'nearest'});$('right').focus({preventScroll:false});}
+  }
+  function fill(){
+    FIELDS.forEach(function(id){$(id).value=d.f[id]||'';});
+    document.querySelectorAll('[name=difficulty]').forEach(function(r){r.checked=r.value===d.difficulty;});
+    open(0,false);
+  }
+
+  $('form').addEventListener('input',function(e){
+    var t=e.target;t.classList.remove('bad');$('msg').textContent='';
+    if(FIELDS.indexOf(t.id)>-1) d.f[t.id]=t.value;
+    else if(t.name==='difficulty') d.difficulty=t.value;
+    else if(t.id==='right'||t.id==='also') d.sq[cur][t.id]=t.value;
+    else if(/^w\d$/.test(t.id)) d.sq[cur].wrong[+t.id[1]]=t.value;
+    else return;
+    save();paint();
+  });
+  /* Enter moves on instead of sending a half-finished game */
+  $('form').addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'){
+      e.preventDefault();
+      if(e.target.id==='w2'&&!$('next').hidden) $('next').click();
+    }
+  });
+  $('next').addEventListener('click',function(){
+    for(var k=1;k<=9;k++){var n=(cur+k)%9;if(!done(d.sq[n])){open(n,true);return;}}
+  });
+
+  function fail(text,id){
+    $('msg').textContent=text;
+    if(id){$(id).classList.add('bad');$(id).focus();$(id).scrollIntoView({block:'center'});}
+    return false;
+  }
+  function check(){
+    if(!clean(d.f.title)) return fail('Give your game a name.','title');
+    var cats=['c0','c1','c2','r0','r1','r2'];
+    for(var i=0;i<6;i++) if(!clean(d.f[cats[i]])) return fail('Fill in all six categories.',cats[i]);
+    for(i=0;i<9;i++){
+      var s=d.sq[i];if(done(s))continue;
+      open(i,false);
+      var where=' in "'+top(i)+' + '+side(i)+'".';
+      if(!clean(s.right)) return fail('Add the right answer'+where,'right');
+      for(var k=0;k<3;k++) if(!clean(s.wrong[k])) return fail('Add three wrong answers'+where,'w'+k);
+      return fail('The same answer is there twice'+where+' Change one of them.','w0');
+    }
+    if(!d.difficulty){fail('Pick easy, medium or hard.');document.querySelector('[name=difficulty]').focus();$('diff').scrollIntoView({block:'center'});return false;}
+    if(!clean(d.f.name)) return fail('Add your first name or a nickname.','name');
+    var em=clean(d.f.email);
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fail('That email address doesn\'t look right. Fix it or leave it blank.','email');
+    if(!$('agree').checked){fail('Check the box so we can publish your game.');$('agree').focus();return false;}
+    return true;
+  }
+  function payload(){
+    return {
+      submission_id:d.id,
+      title:clean(d.f.title),
+      difficulty:d.difficulty,
+      top_labels:[0,1,2].map(function(i){return clean(d.f['c'+i]);}),
+      side_labels:[0,1,2].map(function(i){return clean(d.f['r'+i]);}),
+      squares:d.sq.map(function(s,i){
+        /* "row-column", the same keys the site's games use */
+        return {square:Math.floor(i/3)+'-'+i%3,right:clean(s.right),also_right:also(s),wrong:s.wrong.map(clean)};
+      }),
+      maker_name:clean(d.f.name),
+      maker_email:clean(d.f.email)||null,
+      notes:(d.f.notes||'').trim()||null
+    };
+  }
+  function finish(){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    $('form').hidden=true;$('thanks').hidden=false;$('thanks').focus();window.scrollTo(0,0);
+  }
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('send').disabled||!check()) return;
+    if($('website').value){finish();return;}
+    var b=$('send');b.disabled=true;b.textContent='Sending...';$('msg').textContent='';
+    var level=d.difficulty;
+    fetch(SB_URL+'/rest/v1/fan_games',{
+      method:'POST',
+      headers:{apikey:SB_ANON,Authorization:'Bearer '+SB_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify(payload())
+    }).then(function(r){
+      /* 409 means this same game already arrived on an earlier try */
+      if(!r.ok&&r.status!==409) throw new Error(r.status);
+      try{gtag('event','fan_game_submit',{difficulty:level});}catch(x){}
+      finish();
+    }).catch(function(){
+      fail('Your game didn\'t send. It\'s still saved here, so check your connection and try again.');
+    }).then(function(){b.disabled=false;b.textContent='Send My Game to Len';});
+  });
+  $('again').addEventListener('click',function(){
+    var f=d.f;d=blank();d.f.name=f.name;d.f.email=f.email;$('agree').checked=false;
+    save();fill();$('thanks').hidden=true;$('form').hidden=false;window.scrollTo(0,0);$('title').focus();
+  });
+
+  d=load();fill();
+})();
+</script>
+</body>
+</html>
